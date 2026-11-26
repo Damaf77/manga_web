@@ -632,10 +632,10 @@ function CreatorStudio({ onNotice, onNavigate }: { onNotice: (text: string) => v
             <>
               <label>Series<select value={selectedId} onChange={(event) => setSelectedId(event.target.value)}>{series.map((item) => <option value={item.id} key={item.id}>{item.title}</option>)}</select></label>
               <div className="form-pair"><label>Chapter number<input name="chapterNumber" type="number" min="0.1" step="0.1" defaultValue="1" required /></label><label>Chapter title<input name="chapterTitle" minLength={2} maxLength={100} placeholder="A new beginning" required /></label></div>
-              <label>Page images <span className="label-note">JPEG, PNG, or WebP · up to 12 MB each</span><input name="pages" type="file" accept="image/jpeg,image/png,image/webp" multiple /></label>
+              <label>Page images <span className="label-note">JPEG, PNG, or WebP · up to 5 MB each</span><input name="pages" type="file" accept="image/jpeg,image/png,image/webp" multiple /></label>
               <label>Page text <span className="label-note">Optional when using images. Separate pages with a blank line.</span><textarea name="pageCopy" rows={5} placeholder={"The first page of your chapter...\n\nThe next page begins here..."} /></label>
               <button className="button button-dark" disabled={creatingChapter} type="submit">{creatingChapter ? "Uploading & publishing…" : "Publish chapter"} <span>↗</span></button>
-              <p className="local-media-note">Only upload artwork you own or are licensed to publish. Images stay in this computer’s <code>data</code> folder; keep a backup.</p>
+              <p className="local-media-note">Only upload artwork you own or are licensed to publish. Keep a backup of your original image files.</p>
             </>
           ) : (
             <div className="empty-inline"><p>Create a series first, then its first chapter will appear here.</p><span>Images and page text stay on this device for now.</span></div>
@@ -701,7 +701,7 @@ function AuthDialog({ initialError, onClose, onAuthenticated }: { initialError: 
           <button className="button button-dark auth-submit" disabled={busy} type="submit">{busy ? "One moment…" : mode === "login" ? "Sign in" : "Create account"} <span>↗</span></button>
         </form>
         <p className="auth-switch">{mode === "login" ? "New to Panel?" : "Already have an account?"} <button type="button" onClick={() => { setError(""); setMode((current) => current === "login" ? "register" : "login"); }}> {mode === "login" ? "Create an account" : "Sign in"}</button></p>
-        <p className="privacy-note">Your account is stored locally on this installation. No external service is contacted.</p>
+        <p className="privacy-note">Your password is stored as a secure hash, never as plain text.</p>
       </section>
     </div>
   );
